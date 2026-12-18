@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PS5 Raffle – Cruden Bay Golf Club</title>
+<style>
+  :root {
+    --green: #1f4d3a; --green-2: #2f6b52; --sand: #f4efe4; --ink: #1d2320; --muted: #5d6b64;
+    --line: #d9d2c2; --amber: #e8a93a; --amber-bg: #fbecc9; --paid-bg: #c9d8cf; --sel: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--sand); color: var(--ink); }
+  header { background: var(--green); color: #fff; padding: 22px 16px 26px; text-align: center; }
+  header .club { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  header h1 { margin: 6px 0 4px; font-size: clamp(24px, 5vw, 36px); }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .notice { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .notice strong { color: var(--ink); }
+  .progress { display: flex; align-items: center; gap: 12px; margin: 8px 0 14px; font-size: 14px; }
+  .bar { flex: 1; height: 10px; background: #e6dfd0; border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--green-2); transition: width .4s; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; border: 1px solid var(--line); }
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+  .sq { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: 600 clamp(11px, 2.2vw, 15px) system-ui, sans-serif; color: var(--ink); cursor: pointer; padding: 0; }
+  .sq:hover:not(:disabled) { border-color: var(--green-2); }
+  .sq:focus-visible { outline: 3px solid var(--sel); outline-offset: 1px; }
+  .sq.reserved { background: var(--amber-bg); color: #8a6516; cursor: not-allowed; }
+  .sq.paid { background: var(--paid-bg); color: #4b6357; cursor: not-allowed; text-decoration: line-through; }
+  .sq.selected { background: var(--sel); border-color: var(--sel); color: #fff; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; position: sticky; top: 12px; }
+  .panel h2 { margin: 0 0 8px; font-size: 18px; }
+  .chosen { min-height: 22px; font-size: 14px; color: var(--muted); margin-bottom: 8px; word-break: break-word; }
+  .total { font-size: 22px; font-weight: 700; margin: 4px 0 12px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+  input { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; }
+  button.primary { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 8px; background: var(--green); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  button.primary:disabled { opacity: .5; cursor: not-allowed; }
+  .msg { font-size: 14px; margin-top: 10px; }
+  .msg.err { color: #b42318; }
+  .pay { background: var(--sand); border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 14px; }
+  .pay dl { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; margin: 8px 0 0; align-items: center; }
+  .pay dt { color: var(--muted); }
+  .pay dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; word-break: break-all; }
+  .copy { border: 1px solid var(--line); background: #fff; border-radius: 6px; font-size: 12px; padding: 3px 8px; cursor: pointer; }
+  .done h2 { color: var(--green); }
+  .link { background: none; border: 0; color: var(--green-2); text-decoration: underline; cursor: pointer; padding: 0; font-size: 14px; margin-top: 10px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 30px; }
+  .demo { background: #fff4d6; border: 1px dashed var(--amber); padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="club">Cruden Bay Golf Club</div>
+  <h1>Win a PlayStation 5</h1>
+  <p>PS5 Digital Edition + Grand Theft Auto VI + extra controller · £10 a square</p>
+</header>
+
+<main>
+  <div class="demo" id="demo">Preview mode – not connected to the Google Sheet yet, so nothing is saved.</div>
+
+  <div class="notice">
+    <strong>Members only.</strong> Pick one or more free squares, enter your name and phone number, then pay by bank transfer using the reference shown.
+    Your square is reserved straight away and confirmed once payment arrives. Unpaid squares may be released after 24 hours.
+    <strong>The draw takes place as soon as all 150 squares are taken.</strong>
+  </div>
+
+  <div class="progress"><span id="count">Loading…</span><div class="bar"><span id="bar"></span></div></div>
+  <div class="legend">
+    <span><i style="background:#fff"></i>Available</span>
+    <span><i style="background:var(--sel);border-color:var(--sel)"></i>Your choice</span>
+    <span><i style="background:var(--amber-bg)"></i>Reserved (awaiting payment)</span>
+    <span><i style="background:var(--paid-bg)"></i>Paid</span>
+  </div>
+
+  <div class="layout">
+    <div class="grid" id="grid" aria-label="Raffle squares"></div>
+
+    <aside class="panel" id="panel">
+      <div id="form">
+        <h2>Your squares</h2>
+        <div class="chosen" id="chosen">Tap a free square to choose it.</div>
+        <div class="total" id="total">£0</div>
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name" maxlength="60">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" autocomplete="tel" maxlength="30">
+        <button class="primary" id="submit" disabled>Reserve my squares</button>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+      <div id="done" class="done" hidden>
+        <h2>Reserved – now pay</h2>
+        <div class="chosen" id="doneNums"></div>
+        <div class="pay">
+          Please transfer <strong id="doneAmt"></strong> to:
+          <dl>
+            <dt>Name</dt><dd>Stuart Duncan</dd><span></span>
+            <dt>Account</dt><dd>33245509</dd><button class="copy" data-copy="33245509">Copy</button>
+            <dt>Sort code</dt><dd>07-01-16</dd><button class="copy" data-copy="070116">Copy</button>
+            <dt>Reference</dt><dd id="doneRef"></dd><button class="copy" id="copyRef">Copy</button>
+          </dl>
+        </div>
+        <p class="msg">Please use the reference exactly so we can match your payment. Screenshot this for your records.</p>
+        <button class="link" id="again">Choose more squares</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>Cruden Bay Golf Club members' raffle · Questions: speak to Stuart Duncan</footer>
+
+<script>
+/* ===== Paste your Google Apps Script Web app URL (ends in /exec) between the quotes ===== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6u9y0k4FJ81pw8UKSO69ERlgtLgSxC5hZBhky-sv9xYLVZHxS8G4Ye4bP_1qKuu22WQ/exec";
+/* ======================================================================================= */
+
+const TOTAL = 150, PRICE = 10;
+const grid = document.getElementById("grid");
+const selected = new Set();
+let squares = [];
+const demo = !SCRIPT_URL;
+if (demo) document.getElementById("demo").style.display = "block";
+
+const pad3 = n => String(n).padStart(3, "0");
+const refFor = nums => "PS5-" + [...nums].sort((a, b) => a - b).map(pad3).join("-");
+
+for (let n = 1; n <= TOTAL; n++) {
+  const b = document.createElement("button");
+  b.className = "sq"; b.textContent = n; b.dataset.n = n; b.type = "button";
+  b.setAttribute("aria-label", "Square " + n);
+  b.addEventListener("click", () => toggle(n));
+  grid.appendChild(b);
+}
+
+function toggle(n) {
+  const s = squares[n - 1];
+  if (s && s.s !== "available") return;
+  selected.has(n) ? selected.delete(n) : selected.add(n);
+  render();
+}
+
+function render() {
+  let taken = 0;
+  for (let n = 1; n <= TOTAL; n++) {
+    const b = grid.children[n - 1];
+    const st = (squares[n - 1] || {}).s || "available";
+    if (st !== "available") { taken++; selected.delete(n); }
+    b.className = "sq" + (st !== "available" ? " " + st : selected.has(n) ? " selected" : "");
+    b.disabled = st !== "available";
+    b.setAttribute("aria-pressed", selected.has(n));
+    b.title = st === "paid" ? "Paid" : st === "reserved" ? "Reserved" : "Available";
+  }
+  document.getElementById("count").textContent = taken + " of " + TOTAL + " taken";
+  document.getElementById("bar").style.width = (taken / TOTAL * 100) + "%";
+  const nums = [...selected].sort((a, b) => a - b);
+  document.getElementById("chosen").textContent = nums.length ? "Squares " + nums.join(", ") + " · Ref " + refFor(nums) : "Tap a free square to choose it.";
+  document.getElementById("total").textContent = "£" + nums.length * PRICE;
+  document.getElementById("submit").disabled = !nums.length;
+}
+
+async function load() {
+  if (demo) { if (!squares.length) squares = Array.from({ length: TOTAL }, (_, i) => ({ n: i + 1, s: "available" })); render(); return; }
+  try {
+    const r = await fetch(SCRIPT_URL, { cache: "no-store" });
+    const d = await r.json();
+    if (d.ok) { squares = d.squares; render(); }
+  } catch (e) {
+    document.getElementById("count").textContent = "Couldn't load squares – refresh the page";
+  }
+}
+
+const msg = document.getElementById("msg");
+document.getElementById("submit").addEventListener("click", async () => {
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const nums = [...selected].sort((a, b) => a - b);
+  msg.className = "msg err";
+  if (!name || !phone) { msg.textContent = "Please enter your name and phone number."; return; }
+  if (nums.length > 20) { msg.textContent = "Maximum 20 squares at a time."; return; }
+  const btn = document.getElementById("submit");
+  btn.disabled = true; btn.textContent = "Reserving…"; msg.textContent = "";
+  try {
+    let d;
+    if (demo) {
+      nums.forEach(n => squares[n - 1].s = "reserved");
+      d = { ok: true, reference: refFor(nums), numbers: nums };
+    } else {
+      const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, phone, numbers: nums }) });
+      d = await r.json();
+    }
+    if (!d.ok) { msg.textContent = d.error || "Something went wrong – please try again."; await load(); return; }
+    selected.clear();
+    showDone(d.numbers, d.reference);
+    await load();
+  } catch (e) {
+    msg.textContent = "Couldn't connect – please check your signal and try again.";
+  } finally {
+    btn.textContent = "Reserve my squares"; render();
+  }
+});
+
+function showDone(nums, ref) {
+  document.getElementById("form").hidden = true;
+  document.getElementById("done").hidden = false;
+  document.getElementById("doneNums").textContent = (nums.length > 1 ? "Squares " : "Square ") + nums.join(", ");
+  document.getElementById("doneAmt").textContent = "£" + nums.length * PRICE;
+  document.getElementById("doneRef").textContent = ref;
+  document.getElementById("copyRef").dataset.copy = ref;
+  document.getElementById("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("again").addEventListener("click", () => {
+  document.getElementById("done").hidden = true;
+  document.getElementById("form").hidden = false;
+  msg.textContent = "";
+});
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); } catch (e) {}
+}));
+
+load();
+setInterval(() => { if (!document.hidden) load(); }, 20000);
+</script>
+</body>
+</html>
