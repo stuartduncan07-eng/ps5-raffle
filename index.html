@@ -20,6 +20,10 @@
   main { max-width: 980px; margin: 0 auto; padding: 16px; }
   .notice { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
   .notice strong { color: var(--ink); }
+  .winner { background: #fff; border: 2px solid var(--amber); border-radius: 12px; padding: 18px 16px; margin-bottom: 14px; text-align: center; line-height: 1.5; }
+  .winner h2 { margin: 0; color: var(--green); font-size: 24px; }
+  .winner .who { margin: 6px auto 8px; font-size: 28px; font-weight: 700; }
+  .winner p { margin: 0 auto; max-width: 640px; }
   .progress { display: flex; align-items: center; gap: 12px; margin: 8px 0 14px; font-size: 14px; }
   .bar { flex: 1; height: 10px; background: #e6dfd0; border-radius: 99px; overflow: hidden; }
   .bar span { display: block; height: 100%; width: 0; background: var(--green-2); transition: width .4s; }
@@ -66,10 +70,10 @@
 <main>
   <div class="demo" id="demo">Preview mode – not connected to the Google Sheet yet, so nothing is saved.</div>
 
-  <div class="notice">
-    <strong>How it works:</strong> pick one or more free squares, enter your name and phone number, then pay by bank transfer using the reference shown.
-    Your square is reserved straight away and confirmed once payment arrives. Unpaid squares may be released after 24 hours.
-    <strong>The draw takes place as soon as all 150 squares are taken.</strong>
+  <div class="winner">
+    <h2>🎉 We have a winner!</h2>
+    <p class="who">Number 16 – Dave M</p>
+    <p>Congratulations Dave! The draw took place on Tuesday 22 December and all 150 squares were sold. Thank you to everyone who entered. Your support for our juniors and their trip to Jersey is really appreciated.</p>
   </div>
 
   <div class="progress"><span id="count">Loading…</span><div class="bar"><span id="bar"></span></div></div>
